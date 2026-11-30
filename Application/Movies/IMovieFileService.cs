@@ -21,5 +21,5 @@ public interface IMovieFileService
     Task<bool> HasScriptAsync(int movieId);
 
     /// <summary>Сценарій для скачування. null — фільму або сценарію немає.</summary>
-    // Task<DownloadFile?> GetScriptAsync(int movieId);
+    Task<DownloadFile?> GetScriptAsync(int movieId);
 }

@@ -21,5 +21,13 @@
   <ItemGroup>
     <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-rvv3-g6hj-g44x" />
   </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="wwwroot\**" Watch="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="storage\**" Watch="false" />
+  </ItemGroup>
   
 </Project>

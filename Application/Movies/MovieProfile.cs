@@ -14,16 +14,21 @@ public class MovieProfile : Profile
         // Movie -> MovieDto  
         // поля з однаковими назвами копіює сам
         CreateMap<Movie, MovieDto>()
-            .ForMember(d => d.DisplayTitle, o => o.MapFrom(m => $"{m.Title} ({m.ReleaseYear})"));
+            .ForMember(d => d.DisplayTitle, o => o.MapFrom(m => $"{m.Title} ({m.ReleaseYear})"))
+            .ForMember(d => d.PosterUrl, o => o.MapFrom(s => s.PosterPath == null ? null : "/uploads/" + s.PosterPath ));
 
         // CreateMovieDto -> Movie
         CreateMap<CreateMovieDto, Movie>()
             .ForMember(d => d.Id, o => o.Ignore())
-            .ForMember(d => d.CreatedAtUtc, o => o.Ignore());
+            .ForMember(d => d.CreatedAtUtc, o => o.Ignore())
+            .ForMember(d => d.PosterPath, o => o.Ignore())
+            .ForMember(d => d.ScriptPath, o => o.Ignore());
         
         // UpdateMovieDto -> Movie
         CreateMap<UpdateMovieDto, Movie>()
             .ForMember(d => d.Id, o => o.Ignore())
-            .ForMember(d => d.CreatedAtUtc, o => o.Ignore());
+            .ForMember(d => d.CreatedAtUtc, o => o.Ignore())
+            .ForMember(d => d.PosterPath, o => o.Ignore())
+            .ForMember(d => d.ScriptPath, o => o.Ignore());
     }
 }

@@ -9,4 +9,7 @@ public class MovieDto
     public string Genre { get; set; } = string.Empty;
     public double Rating { get; set; }
     public string DisplayTitle { get; set; } = string.Empty;
+    public string? PosterUrl { get; set; } = string.Empty;
+    public string? ScriptPath { get; set; } = string.Empty;
+
 }

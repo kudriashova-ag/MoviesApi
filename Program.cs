@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using MoviesApi.Infrastructure.Persistence;
 using MoviesApi.Application.Files;
 using MoviesApi.Infrastructure.Files;
+using MoviesApi.Infrastructure.Movies;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -52,6 +53,7 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(conn
 
 
 builder.Services.AddScoped<IMovieService, EfMovieService>();
+builder.Services.AddScoped<IMovieFileService, EfMovieFileService>();
 
 var publicRoot = Path.Combine(builder.Environment.WebRootPath, "uploads"); // "wwwroot/uploads"
 var privateRoot = Path.Combine(builder.Environment.ContentRootPath, "storage"); // "storage"
