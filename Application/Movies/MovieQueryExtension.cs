@@ -11,7 +11,7 @@ public static class MovieQueryExtensions
             ["id"] = m => m.Id,
             ["title"] = m => m.Title,
             ["year"] = m => m.ReleaseYear,
-            ["genre"] = m => m.Genre,
+            ["genre"] = m => m.Genre.Name,
         };
 
     public static bool IsAllowedSort(string? sort) =>
@@ -39,7 +39,7 @@ public static class MovieQueryExtensions
         if (!string.IsNullOrWhiteSpace(parameters.Genre))
         {
             var genre =  parameters.Genre.Trim();
-            query = query.Where(m => m.Genre == genre);
+            query = query.Where(m => m.Genre.Name == genre);
         }
 
         if (parameters.YearFrom is not null)

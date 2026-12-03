@@ -22,6 +22,59 @@ namespace MoviesApi.Infrastructure.Persistence.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("MoviesApi.Domain.Genres.Genre", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Genres", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Sci-Fi"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Action"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Thriller"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Drama"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Comedy"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "Animation"
+                        });
+                });
+
             modelBuilder.Entity("MoviesApi.Domain.Movies.Movie", b =>
                 {
                     b.Property<int>("Id")
@@ -33,10 +86,8 @@ namespace MoviesApi.Infrastructure.Persistence.Migrations
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("Genre")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                    b.Property<int>("GenreId")
+                        .HasColumnType("int");
 
                     b.Property<string>("PosterPath")
                         .HasMaxLength(200)
@@ -59,6 +110,8 @@ namespace MoviesApi.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("GenreId");
+
                     b.ToTable("Movies", (string)null);
 
                     b.HasData(
@@ -66,7 +119,7 @@ namespace MoviesApi.Infrastructure.Persistence.Migrations
                         {
                             Id = 1,
                             CreatedAtUtc = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Genre = "Sci-Fi",
+                            GenreId = 1,
                             PosterPath = "",
                             Rating = 0.0,
                             ReleaseYear = 2010,
@@ -77,7 +130,7 @@ namespace MoviesApi.Infrastructure.Persistence.Migrations
                         {
                             Id = 2,
                             CreatedAtUtc = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Genre = "Action",
+                            GenreId = 2,
                             PosterPath = "",
                             Rating = 0.0,
                             ReleaseYear = 2008,
@@ -88,7 +141,7 @@ namespace MoviesApi.Infrastructure.Persistence.Migrations
                         {
                             Id = 3,
                             CreatedAtUtc = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Genre = "Sci-Fi",
+                            GenreId = 1,
                             PosterPath = "",
                             Rating = 0.0,
                             ReleaseYear = 2014,
@@ -99,7 +152,7 @@ namespace MoviesApi.Infrastructure.Persistence.Migrations
                         {
                             Id = 4,
                             CreatedAtUtc = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Genre = "Thriller",
+                            GenreId = 3,
                             PosterPath = "",
                             Rating = 0.0,
                             ReleaseYear = 2019,
@@ -110,13 +163,29 @@ namespace MoviesApi.Infrastructure.Persistence.Migrations
                         {
                             Id = 5,
                             CreatedAtUtc = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Genre = "Drama",
+                            GenreId = 4,
                             PosterPath = "",
                             Rating = 0.0,
                             ReleaseYear = 1994,
                             ScriptPath = "",
                             Title = "The Shawshank Redemption"
                         });
+                });
+
+            modelBuilder.Entity("MoviesApi.Domain.Movies.Movie", b =>
+                {
+                    b.HasOne("MoviesApi.Domain.Genres.Genre", "Genre")
+                        .WithMany("Movies")
+                        .HasForeignKey("GenreId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Genre");
+                });
+
+            modelBuilder.Entity("MoviesApi.Domain.Genres.Genre", b =>
+                {
+                    b.Navigation("Movies");
                 });
 #pragma warning restore 612, 618
         }

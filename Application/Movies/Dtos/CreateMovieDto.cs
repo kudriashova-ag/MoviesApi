@@ -13,8 +13,8 @@ public class CreateMovieDto
     public int ReleaseYear { get; set; }
 
     [Required(ErrorMessage = "Жанр фільму обов'язковий")]
-    [StringLength(50, ErrorMessage = "Жанр < 50 символів")]
-    public string Genre { get; set; } = null!;
+    [Range(1, int.MaxValue)]
+    public int GenreId { get; set; }
 
     [Range(0.0, 10.0)]
     public double Rating { get; set; }
