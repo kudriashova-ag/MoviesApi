@@ -16,6 +16,9 @@ public class Movie
     public string? PosterPath { get; set; } = string.Empty;
     public string? ScriptPath { get; set; } = string.Empty; // шлях до сценарію
 
-    //навігаційна властивіст
+    //навігаційна властивість
     public Genre Genre { get; set; } = null!;
+
+    // акторський склад (навігаційна властивість)
+    public ICollection<MovieActor> Cast { get; set; } = new List<MovieActor>();
 }
