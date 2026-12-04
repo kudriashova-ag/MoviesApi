@@ -24,4 +24,17 @@ public class MovieCastController : ControllerBase
         var cast = await _cast.GetAsync(movieId);
         return cast is null ? NotFound() : Ok(cast);
     }
+
+    [HttpPut("{actorId:int}")]
+    public async Task<ActionResult<CastMemberDto>> SetRole(int movieId, int actorId, [FromBody] string role)
+    {
+        var outcome = await _cast.SetRoleAsync(movieId, actorId, role);
+        return outcome.Result switch
+        {
+            SetCastResult.Added => CreatedAtAction(nameof(GetAll), new { movieId }, outcome.CastMember),
+            SetCastResult.Updated => Ok(outcome.CastMember),
+            SetCastResult.MovieNotFound => NotFound($"Movie with id {movieId} not found"),
+            _ => NotFound($"Actor with id {actorId} not found")
+        };
+    }
 }
