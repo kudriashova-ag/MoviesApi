@@ -32,7 +32,7 @@ public class EfMovieCastService: IMovieCastService
             .ProjectTo<CastMemberDto>(_mapper.ConfigurationProvider)
             .ToListAsync();
     }
-    
+
     public async Task<SetCastOutcome> SetRoleAsync(int movieId, int actorId, string role)
     {
         if (!await _db.Movies.AnyAsync(m => m.Id == movieId))
@@ -69,5 +69,18 @@ public class EfMovieCastService: IMovieCastService
 
         await _db.Entry(entry).Reference(ma => ma.Actor).LoadAsync();
         return new SetCastOutcome(result, _mapper.Map<CastMemberDto>(entry));
+    }
+    
+    public async Task<bool> RemoveAsync(int movieId, int actorId)
+    {
+        var entry = await _db.MovieActors.FindAsync(movieId, actorId);
+        if (entry is null)
+        {
+            return false;
+        }
+
+        _db.MovieActors.Remove(entry);
+        await _db.SaveChangesAsync();
+        return true;
     }
 }

@@ -25,4 +25,6 @@ public interface IMovieCastService
     /// Додати актора до фільму або змінює його роль, якщо актор вже є у фільмі
     /// </summary>
     Task<SetCastOutcome> SetRoleAsync(int movieId, int actorId, string role);
+
+    Task<bool> RemoveAsync(int movieId, int actorId);
 }

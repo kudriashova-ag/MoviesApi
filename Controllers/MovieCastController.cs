@@ -37,4 +37,11 @@ public class MovieCastController : ControllerBase
             _ => NotFound($"Actor with id {actorId} not found")
         };
     }
+
+    [HttpDelete("{actorId:int}")]
+    public async Task<ActionResult> Remove(int movieId, int actorId)
+    {
+        return await _cast.RemoveAsync(movieId, actorId) ? NoContent() : NotFound();
+    }
+
 }
