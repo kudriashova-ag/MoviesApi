@@ -22,6 +22,97 @@ namespace MoviesApi.Infrastructure.Persistence.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("MoviesApi.Domain.Actors.Actor", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("BirthYear")
+                        .HasColumnType("int");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FullName");
+
+                    b.ToTable("Actors", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            BirthYear = 1974,
+                            FullName = "Leonardo DiCaprio"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            BirthYear = 1981,
+                            FullName = "Joseph Gordon-Levitt"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            BirthYear = 1933,
+                            FullName = "Michael Caine"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            BirthYear = 1974,
+                            FullName = "Christian Bale"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            BirthYear = 1979,
+                            FullName = "Heath Ledger"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            BirthYear = 1969,
+                            FullName = "Matthew McConaughey"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            BirthYear = 1982,
+                            FullName = "Anne Hathaway"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            BirthYear = 1967,
+                            FullName = "Song Kang-ho"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            BirthYear = 1958,
+                            FullName = "Tim Robbins"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            BirthYear = 1937,
+                            FullName = "Morgan Freeman"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            BirthYear = 1976,
+                            FullName = "Cillian Murphy"
+                        });
+                });
+
             modelBuilder.Entity("MoviesApi.Domain.Genres.Genre", b =>
                 {
                     b.Property<int>("Id")
@@ -172,6 +263,112 @@ namespace MoviesApi.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("MoviesApi.Domain.Movies.MovieActor", b =>
+                {
+                    b.Property<int>("MovieId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ActorId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("MovieId", "ActorId");
+
+                    b.HasIndex("ActorId");
+
+                    b.ToTable("MovieActors", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            MovieId = 1,
+                            ActorId = 1,
+                            Role = "Dom Cobb"
+                        },
+                        new
+                        {
+                            MovieId = 1,
+                            ActorId = 2,
+                            Role = "Arthur"
+                        },
+                        new
+                        {
+                            MovieId = 1,
+                            ActorId = 3,
+                            Role = "Miles"
+                        },
+                        new
+                        {
+                            MovieId = 1,
+                            ActorId = 11,
+                            Role = "Robert Fischer"
+                        },
+                        new
+                        {
+                            MovieId = 2,
+                            ActorId = 4,
+                            Role = "Bruce Wayne"
+                        },
+                        new
+                        {
+                            MovieId = 2,
+                            ActorId = 5,
+                            Role = "Joker"
+                        },
+                        new
+                        {
+                            MovieId = 2,
+                            ActorId = 3,
+                            Role = "Alfred"
+                        },
+                        new
+                        {
+                            MovieId = 2,
+                            ActorId = 11,
+                            Role = "Jonathan Crane"
+                        },
+                        new
+                        {
+                            MovieId = 3,
+                            ActorId = 6,
+                            Role = "Cooper"
+                        },
+                        new
+                        {
+                            MovieId = 3,
+                            ActorId = 7,
+                            Role = "Brand"
+                        },
+                        new
+                        {
+                            MovieId = 3,
+                            ActorId = 3,
+                            Role = "Professor Brand"
+                        },
+                        new
+                        {
+                            MovieId = 4,
+                            ActorId = 8,
+                            Role = "Kim Ki-taek"
+                        },
+                        new
+                        {
+                            MovieId = 5,
+                            ActorId = 9,
+                            Role = "Andy Dufresne"
+                        },
+                        new
+                        {
+                            MovieId = 5,
+                            ActorId = 10,
+                            Role = "Ellis Redding"
+                        });
+                });
+
             modelBuilder.Entity("MoviesApi.Domain.Movies.Movie", b =>
                 {
                     b.HasOne("MoviesApi.Domain.Genres.Genre", "Genre")
@@ -183,9 +380,38 @@ namespace MoviesApi.Infrastructure.Persistence.Migrations
                     b.Navigation("Genre");
                 });
 
+            modelBuilder.Entity("MoviesApi.Domain.Movies.MovieActor", b =>
+                {
+                    b.HasOne("MoviesApi.Domain.Actors.Actor", "Actor")
+                        .WithMany("Filmography")
+                        .HasForeignKey("ActorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("MoviesApi.Domain.Movies.Movie", "Movie")
+                        .WithMany("Cast")
+                        .HasForeignKey("MovieId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Actor");
+
+                    b.Navigation("Movie");
+                });
+
+            modelBuilder.Entity("MoviesApi.Domain.Actors.Actor", b =>
+                {
+                    b.Navigation("Filmography");
+                });
+
             modelBuilder.Entity("MoviesApi.Domain.Genres.Genre", b =>
                 {
                     b.Navigation("Movies");
+                });
+
+            modelBuilder.Entity("MoviesApi.Domain.Movies.Movie", b =>
+                {
+                    b.Navigation("Cast");
                 });
 #pragma warning restore 612, 618
         }

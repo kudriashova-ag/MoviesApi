@@ -11,6 +11,8 @@ public class MovieProfile : Profile
 {
     public MovieProfile()
     {
+        CreateMap<MovieActor, CastMemberDto>();
+
         // Movie -> MovieDto  
         // поля з однаковими назвами копіює самі
 
@@ -18,7 +20,8 @@ public class MovieProfile : Profile
         //  GenreId мапиться за збігом імені
         CreateMap<Movie, MovieDto>()
             .ForMember(d => d.DisplayTitle, o => o.MapFrom(m => $"{m.Title} ({m.ReleaseYear})"))
-            .ForMember(d => d.PosterUrl, o => o.MapFrom(s => s.PosterPath == null ? null : "/uploads/" + s.PosterPath));
+            .ForMember(d => d.PosterUrl, o => o.MapFrom(s => s.PosterPath == null ? null : "/uploads/" + s.PosterPath))
+            .ForMember(d => d.Cast, o => o.MapFrom(s => s.Cast.OrderBy(c => c.Actor.FullName)));
 
 
         // CreateMovieDto -> Movie
@@ -27,7 +30,9 @@ public class MovieProfile : Profile
             .ForMember(d => d.CreatedAtUtc, o => o.Ignore())
             .ForMember(d => d.PosterPath, o => o.Ignore())
             .ForMember(d => d.ScriptPath, o => o.Ignore())
-            .ForMember(d => d.Genre, o => o.Ignore());
+            .ForMember(d => d.Genre, o => o.Ignore())
+            .ForMember(d => d.Cast, o => o.Ignore())
+            ;
         
         // UpdateMovieDto -> Movie
         CreateMap<UpdateMovieDto, Movie>()
@@ -35,6 +40,7 @@ public class MovieProfile : Profile
             .ForMember(d => d.CreatedAtUtc, o => o.Ignore())
             .ForMember(d => d.PosterPath, o => o.Ignore())
             .ForMember(d => d.ScriptPath, o => o.Ignore())
-            .ForMember(d => d.Genre, o => o.Ignore());
+            .ForMember(d => d.Genre, o => o.Ignore())
+            .ForMember(d => d.Cast, o => o.Ignore());
     }
 }

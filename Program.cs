@@ -54,6 +54,7 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(conn
 
 builder.Services.AddScoped<IMovieService, EfMovieService>();
 builder.Services.AddScoped<IMovieFileService, EfMovieFileService>();
+builder.Services.AddScoped<IMovieCastService, EfMovieCastService>();
 
 var publicRoot = Path.Combine(builder.Environment.WebRootPath, "uploads"); // "wwwroot/uploads"
 var privateRoot = Path.Combine(builder.Environment.ContentRootPath, "storage"); // "storage"

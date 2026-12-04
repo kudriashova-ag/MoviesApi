@@ -13,4 +13,7 @@ public class MovieDto
     public string? ScriptPath { get; set; } = string.Empty;
 
     public string GenreName { get; set; } = string.Empty;
+    
+    // акторський склад
+    public List<CastMemberDto> Cast { get; set; } = new List<CastMemberDto>();
 }
