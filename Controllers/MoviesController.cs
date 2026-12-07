@@ -57,6 +57,7 @@ public class MoviesController : ControllerBase
     [ProducesResponseType(typeof(MovieDto), StatusCodes.Status201Created)]
     public async Task<ActionResult<MovieDto>> Create([FromBody] CreateMovieDto dto)
     {
+        
         var created = await _movieService.CreateAsync(dto); // created = новий фільм в MovieDto
         return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
     }

@@ -26,7 +26,7 @@ public class MovieCastController : ControllerBase
     }
 
     [HttpPut("{actorId:int}")]
-    public async Task<ActionResult<CastMemberDto>> SetRole(int movieId, int actorId, [FromBody] string role)
+    public async Task<ActionResult<CastMemberDto>> SetRole(int movieId, int actorId, [FromBody] SetCastRoleDto role)
     {
         var outcome = await _cast.SetRoleAsync(movieId, actorId, role);
         return outcome.Result switch

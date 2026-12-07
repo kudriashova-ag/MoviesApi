@@ -33,7 +33,7 @@ public class EfMovieCastService: IMovieCastService
             .ToListAsync();
     }
 
-    public async Task<SetCastOutcome> SetRoleAsync(int movieId, int actorId, string role)
+    public async Task<SetCastOutcome> SetRoleAsync(int movieId, int actorId, SetCastRoleDto role)
     {
         if (!await _db.Movies.AnyAsync(m => m.Id == movieId))
         {
@@ -54,14 +54,14 @@ public class EfMovieCastService: IMovieCastService
             {
                 MovieId = movieId,
                 ActorId = actorId,
-                Role = role
+                Role = role.Role
             };
             _db.MovieActors.Add(entry);
             result = SetCastResult.Added;
         }
         else
         {
-            entry.Role = role;
+            entry.Role = role.Role;
             result = SetCastResult.Updated;
         }
 
