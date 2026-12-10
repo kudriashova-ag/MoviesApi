@@ -13,6 +13,7 @@ using System.Globalization;
 using MoviesApi.Application.Movies.Validators;
 using MoviesApi.Application.Genres;
 using MoviesApi.Infrastructure.Genres;
+using MoviesApi.Infractructure.Demo;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -66,6 +67,14 @@ builder.Services.AddScoped<IGenreService, EfGenreService>();
 builder.Services.AddValidatorsFromAssemblyContaining<SetCastRoleDtoValidator>();
 ValidatorOptions.Global.LanguageManager.Culture = new CultureInfo("uk");
 
+
+// Один клас Operation — три реєстрації з різним життєвим циклом.
+builder.Services.AddTransient<ITransientOperation, Operation>();   // новий об'єкт КОЖНОГО разу, коли його просять
+builder.Services.AddScoped<IScopedOperation, Operation>();         // один об'єкт на ОДИН HTTP-запит
+builder.Services.AddSingleton<ISingletonOperation, Operation>();   // один об'єкт на ВЕСЬ час роботи застосунку
+// ⚠️ Спробуйте замінити AddTransient на AddSingleton у рядку нижче: застосунок не запуститься —
+// «Cannot consume scoped service 'IScopedOperation' from singleton 'OperationReporter'».
+builder.Services.AddTransient<OperationReporter>();
 
 
 var publicRoot = Path.Combine(builder.Environment.WebRootPath, "uploads"); // "wwwroot/uploads"
