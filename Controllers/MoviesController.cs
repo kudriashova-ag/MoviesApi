@@ -1,6 +1,8 @@
+using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using MoviesApi.Application.Movies;
 using MoviesApi.Application.Movies.Dtos;
+using MoviesApi.Web.Validation;
 
 namespace MoviesApi.Controllers;
 
@@ -11,10 +13,17 @@ namespace MoviesApi.Controllers;
 public class MoviesController : ControllerBase
 {
     private readonly IMovieService _movieService;
+    private readonly IValidator<CreateMovieDto> _createValidator;
+    private readonly IValidator<UpdateMovieDto> _updateValidator;
 
-    public MoviesController(IMovieService movieService)
+    public MoviesController(
+        IMovieService movieService,
+        IValidator<CreateMovieDto> createValidator,
+        IValidator<UpdateMovieDto> updateValidator)
     {
         _movieService = movieService;
+        _createValidator = createValidator;
+        _updateValidator = updateValidator;
     }
 
     /// <summary>
@@ -57,7 +66,13 @@ public class MoviesController : ControllerBase
     [ProducesResponseType(typeof(MovieDto), StatusCodes.Status201Created)]
     public async Task<ActionResult<MovieDto>> Create([FromBody] CreateMovieDto dto)
     {
-        
+        var validation = await _createValidator.ValidateAsync(dto);
+        if (!validation.IsValid)
+        {
+            validation.AddToModelState(ModelState);
+            return ValidationProblem(ModelState);
+        }
+
         var created = await _movieService.CreateAsync(dto); // created = новий фільм в MovieDto
         return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
     }
@@ -91,6 +106,13 @@ public class MoviesController : ControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult> Update([FromRoute] int id, [FromBody] UpdateMovieDto dto)
     {
+        var validation = await _updateValidator.ValidateAsync(dto);
+        if (!validation.IsValid)
+        {
+            validation.AddToModelState(ModelState);
+            return ValidationProblem(ModelState);
+        }
+
         var updated = await _movieService.UpdateAsync(id, dto);
         if (!updated)
         {

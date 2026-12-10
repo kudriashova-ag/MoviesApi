@@ -11,6 +11,8 @@ using MoviesApi.Infrastructure.Movies;
 using FluentValidation;
 using System.Globalization;
 using MoviesApi.Application.Movies.Validators;
+using MoviesApi.Application.Genres;
+using MoviesApi.Infrastructure.Genres;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -58,6 +60,7 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(conn
 builder.Services.AddScoped<IMovieService, EfMovieService>();
 builder.Services.AddScoped<IMovieFileService, EfMovieFileService>();
 builder.Services.AddScoped<IMovieCastService, EfMovieCastService>();
+builder.Services.AddScoped<IGenreService, EfGenreService>();
 
 // FluentValidator
 builder.Services.AddValidatorsFromAssemblyContaining<SetCastRoleDtoValidator>();
