@@ -74,7 +74,24 @@ builder.Services.AddSingleton<IFileStorageService>(new LocalFileStorageService(p
 
 
 
+builder.Services.AddProblemDetails(options =>
+{
+    options.CustomizeProblemDetails = ctx =>
+    {
+        // instance — «на який запит це відповідь»: метод і шлях.
+        ctx.ProblemDetails.Instance = $"{ctx.HttpContext.Request.Method} {ctx.HttpContext.Request.Path}";
+        // correlationId — той самий номер, що в заголовку X-Correlation-Id і в логах (CorrelationIdMiddleware).
+        ctx.ProblemDetails.Extensions["correlationId"] = ctx.HttpContext.TraceIdentifier;
+    };
+});
+
+
 var app = builder.Build();
+
+// глобальна обробка помилок для 409 та 500 помилок
+app.UseExceptionHandler();
+// Якщо 4xx/5xx помилки без тіла, то то тіло отримує ProblemDetails
+app.UseStatusCodePages();
 
 // конвеєр обробки запитів (middleware pipeline)
 if (app.Environment.IsDevelopment())
@@ -94,31 +111,8 @@ app.UseHttpsRedirection();
 
 app.UseAuthorization();
 
-
-// логувати метод, шлях, статус код та час виконання запиту
-app.Use(async (context, next) =>
-{
-    // ── Код ДО next: запит іде "всередину" ──
-    var stopwatch = Stopwatch.StartNew();
-
-    // Передаємо запит наступній станції конвеєра і ЧЕКАЄМО, поки вона (і всі після неї) закінчать.
-    // ⚠️ Якщо в якійсь гілці не викликати next і нічого не записати у відповідь —
-    //    запит далі не піде, а клієнт отримає порожню відповідь 200.
-    await next(context);
-
-    // ── Код ПІСЛЯ next: відповідь повертається "назовні" ──
-    stopwatch.Stop();
-    app.Logger.LogInformation(
-        "{Method} {Path} → {StatusCode} за {ElapsedMs} мс",
-        context.Request.Method,
-        context.Request.Path,
-        context.Response.StatusCode,
-        stopwatch.ElapsedMilliseconds);
-});
-
 app.UseStaticFiles();
 app.MapControllers();
-
 
 
 app.Run();
